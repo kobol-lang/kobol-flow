@@ -1,0 +1,27 @@
+.gradle/
+.kotlin/
+build/
+out/
+
+# IDE and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Logs
+*.log
+*.err.log
+
+# Internal working docs — not published
+TODO.md
+NO-COMMIT.md
+WORKLOG.md
