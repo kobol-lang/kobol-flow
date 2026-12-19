@@ -7,19 +7,24 @@ import org.gradle.api.tasks.testing.Test
 import org.gradle.external.javadoc.StandardJavadocDocletOptions
 import org.gradle.jvm.toolchain.JavaLanguageVersion
 import org.gradle.jvm.toolchain.JavaToolchainService
+import org.gradle.plugins.signing.SigningExtension
 
 plugins {
     base
 }
 
 allprojects {
-    group = "dev.kobol.flow"
-    version = "0.1.0-SNAPSHOT"
+    group = "org.kobol-lang.flow"
+    version = property("kobolVersion") as String
+    repositories {
+        mavenCentral()
+    }
 }
 
 subprojects {
     apply(plugin = "java")
     apply(plugin = "maven-publish")
+    apply(plugin = "signing")
 
     repositories {
         mavenCentral()
@@ -186,14 +191,46 @@ subprojects {
             create<MavenPublication>("mavenJava") {
                 from(components["java"])
                 pom {
+                    name.set("${project.group}:${project.name}")
+                    description.set("Kobol flow, job, batch, and durable workflow module.")
+                    url.set("https://kobol-lang.org/")
                     licenses {
                         license {
                             name.set("Eclipse Public License - v 2.0")
                             url.set("https://www.eclipse.org/legal/epl-2.0/")
                         }
                     }
+                    developers {
+                        developer {
+                            id.set("mrtinkz")
+                            name.set("Kobol Lang")
+                            url.set("https://github.com/mrtinkz")
+                        }
+                    }
+                    scm {
+                        url.set("https://github.com/kobol-lang/kobol-flow")
+                        connection.set("scm:git:git://github.com/kobol-lang/kobol-flow.git")
+                        developerConnection.set(
+                            "scm:git:ssh://git@github.com/kobol-lang/kobol-flow.git",
+                        )
+                    }
                 }
             }
+        }
+    }
+
+    val signingKey = providers.gradleProperty("signingInMemoryKey").orNull
+    val signingPassword = providers.gradleProperty("signingInMemoryKeyPassword").orNull
+    if (!signingKey.isNullOrBlank()) {
+        extensions.configure<SigningExtension> {
+            useInMemoryPgpKeys(
+                providers.gradleProperty("signingInMemoryKeyId").orNull,
+                signingKey,
+                signingPassword,
+            )
+            sign(
+                extensions.getByType<PublishingExtension>().publications,
+            )
         }
     }
 }

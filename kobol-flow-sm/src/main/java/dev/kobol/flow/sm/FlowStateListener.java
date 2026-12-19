@@ -1,7 +1,0 @@
-package dev.kobol.flow.sm;
-
-/** Listener for state entry and state exit. */
-@FunctionalInterface
-public interface FlowStateListener {
-    void onState(String state, String eventName);
-}

@@ -64,6 +64,13 @@ Gradle 9.5.1 runs build tooling on JDK 21. `options.release.set(8)` emits major 
 .\gradlew.bat clean build verifyBytecode --console=plain
 ```
 
+## Maven Central
+
+Published coordinates use `org.kobol-lang.flow`, for example
+`org.kobol-lang.flow:kobol-flow-core`.
+Release tags run `.github/workflows/publish-central.yml`.
+The namespace, signing key, and Portal token must be configured before the first release.
+
 `verifyBytecode` runs three gates per module: class major <= 52, jar entries free of Spring/Kotlin/`ru.nsk`/`module-info.class`, and runtime dependencies free of Spring/Kotlin/`ru.nsk`.
 
 Publish the complete monorepo to the local Maven cache:
@@ -81,9 +88,9 @@ repositories {
 }
 
 dependencies {
-    implementation("dev.kobol.flow:kobol-flow-core:0.1.0-SNAPSHOT")
-    implementation("dev.kobol.flow:kobol-flow-sm:0.1.0-SNAPSHOT")
-    implementation("dev.kobol.flow:kobol-flow-batch:0.1.0-SNAPSHOT")
+    implementation("org.kobol-lang.flow:kobol-flow-core:0.1.6-SNAPSHOT")
+    implementation("org.kobol-lang.flow:kobol-flow-sm:0.1.6-SNAPSHOT")
+    implementation("org.kobol-lang.flow:kobol-flow-batch:0.1.6-SNAPSHOT")
 }
 ```
 
@@ -95,9 +102,9 @@ It keeps `AWAIT future INTO result` separate from `WAIT FOR EVENT`.
 ```kobol
 PROGRAM Flowsmoke
 
-IMPORT dev.kobol.flow.KobolFlow AS Flow
-IMPORT dev.kobol.flow.FlowBuilder AS FlowBuilder
-IMPORT dev.kobol.flow.FlowDefinition AS FlowDefinition
+IMPORT org.kobol_lang.flow.KobolFlow AS Flow
+IMPORT org.kobol_lang.flow.FlowBuilder AS FlowBuilder
+IMPORT org.kobol_lang.flow.FlowDefinition AS FlowDefinition
 
 DATA:
   builder : FlowBuilder
@@ -240,7 +247,7 @@ The adapter is not `ServiceLoader`-discoverable because it needs a Temporal clie
 
 ## Adapter dependencies
 
-Gradle and the Kobol CLI resolve transitive dependencies. The `dev.kobol` plugin feeds each
+Gradle and the Kobol CLI resolve transitive dependencies. The `org.kobol_lang` plugin feeds each
 source set's compile classpath to the Kobol interop resolver, so Gradle `implementation(...)`
 declarations work for KBL calls.
 

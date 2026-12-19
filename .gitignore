@@ -16,6 +16,13 @@ Thumbs.db
 .env.*.local
 *.pem
 *.key
+*.p12
+*.pfx
+*.jks
+*private*.asc
+maven-secrets.env
+gradle.publish.key
+gradle.publish.secret
 
 # Logs
 *.log
@@ -23,5 +30,11 @@ Thumbs.db
 
 # Internal working docs — not published
 TODO.md
-NO-COMMIT.md
+NO-COMMIT*
 WORKLOG.md
+docs/ANALYSIS.md
+docs/IMPLEMENTATION_PLAN.md
+docs/CHALLENGE_FIX_PLAN.md
+docs/*_PLAN.md
+**/*_PLAN.md
+**/*PLAN.md
