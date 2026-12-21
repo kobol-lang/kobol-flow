@@ -88,9 +88,9 @@ repositories {
 }
 
 dependencies {
-    implementation("org.kobol-lang.flow:kobol-flow-core:0.1.6-SNAPSHOT")
-    implementation("org.kobol-lang.flow:kobol-flow-sm:0.1.6-SNAPSHOT")
-    implementation("org.kobol-lang.flow:kobol-flow-batch:0.1.6-SNAPSHOT")
+    implementation("org.kobol-lang.flow:kobol-flow-core:0.1.6")
+    implementation("org.kobol-lang.flow:kobol-flow-sm:0.1.6")
+    implementation("org.kobol-lang.flow:kobol-flow-batch:0.1.6")
 }
 ```
 
