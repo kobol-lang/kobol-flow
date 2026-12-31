@@ -15,7 +15,7 @@ on:
       test_version:
         description: "Dry-run Maven version; must end in -SNAPSHOT"
         required: false
-        default: "0.1.6-publish-test-SNAPSHOT"
+        default: "0.1.7-publish-test-SNAPSHOT"
         type: string
 
 permissions:

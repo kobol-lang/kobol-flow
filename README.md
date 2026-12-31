@@ -88,13 +88,22 @@ repositories {
 }
 
 dependencies {
-    implementation("org.kobol-lang.flow:kobol-flow-core:0.1.6")
-    implementation("org.kobol-lang.flow:kobol-flow-sm:0.1.6")
-    implementation("org.kobol-lang.flow:kobol-flow-batch:0.1.6")
+    implementation("org.kobol-lang.flow:kobol-flow-core:0.1.7")
+    implementation("org.kobol-lang.flow:kobol-flow-sm:0.1.7")
+    implementation("org.kobol-lang.flow:kobol-flow-batch:0.1.7")
 }
 ```
 
-Use existing Kobol Java interop through `IMPORT` and `CALL`. Keep infrastructure adapters optional.
+Use native Kobol terms for established flow behavior. Keep `CALL` for adapter
+construction, custom Java APIs, and one-off work:
+
+```kobol
+START FLOW "Order" USING flow-runtime
+SEND EVENT "Pay" TO flow-runtime
+START JOB "NightlyReport" USING job-runtime
+SCHEDULE JOB "Cleanup" USING job-runtime EVERY "0 2 * * *"
+WAIT FOR EVENT "Packed"
+```
 
 Native syntax is defined in [RFC 0001](docs/rfcs/0001-flow-syntax.md).
 It keeps `AWAIT future INTO result` separate from `WAIT FOR EVENT`.
