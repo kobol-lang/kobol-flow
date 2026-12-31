@@ -1,4 +1,14 @@
+<p align="center">
+  <a href="https://kobol-lang.org/">
+    <img src="https://raw.githubusercontent.com/kobol-lang/kobol/main/assets/logo.svg" alt="Kobol logo" width="96">
+    <br>
+    <img src="https://raw.githubusercontent.com/kobol-lang/kobol/main/assets/wordmark.svg" alt="Kobol" width="240">
+  </a>
+</p>
+
 # kobol-flow
+
+**Official Kobol capability** — part of the [Kobol language](https://github.com/kobol-lang/kobol) and the [Kobol project](https://kobol-lang.org/).
 
 English-first runtime contracts and optional adapters for Kobol projects. No Spring dependency.
 
@@ -66,10 +76,10 @@ Gradle 9.5.1 runs build tooling on JDK 21. `options.release.set(8)` emits major 
 
 ## Maven Central
 
-Published coordinates use `org.kobol-lang.flow`, for example
-`org.kobol-lang.flow:kobol-flow-core`.
+Version `0.1.7` is published on Maven Central.
+The core coordinate is
+`org.kobol-lang.flow:kobol-flow-core:0.1.7`.
 Release tags run `.github/workflows/publish-central.yml`.
-The namespace, signing key, and Portal token must be configured before the first release.
 
 `verifyBytecode` runs three gates per module: class major <= 52, jar entries free of Spring/Kotlin/`ru.nsk`/`module-info.class`, and runtime dependencies free of Spring/Kotlin/`ru.nsk`.
 
@@ -133,7 +143,7 @@ END-PROCEDURE
 ```
 
 The example compiles and runs through Kobol Java 8 interop. Put the published
-`kobol-flow-core` jar in the project's `lib/` directory before central publication.
+`kobol-flow-core` jar in the project's `lib/` directory when using a manual classpath.
 
 Do not reuse existing `AWAIT future INTO result` syntax for durable events. Use
 `WAIT FOR EVENT "Packed"` inside a `DEFINE DURABLE WORKFLOW` step.
